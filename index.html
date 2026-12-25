@@ -8,7 +8,7 @@
 <meta property="og:title" content="Safi's Sleigh Dogs">
 <meta property="og:description" content="Merry Christmas Safi, from your pack! Tap to play.">
 <meta property="og:url" content="https://daniel-keefe.github.io/sleigh-dogs/">
-<meta property="og:image" content="https://daniel-keefe.github.io/sleigh-dogs/card.jpg?v=8">
+<meta property="og:image" content="https://daniel-keefe.github.io/sleigh-dogs/card.jpg?v=9">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1120">
 <meta property="og:image:height" content="1120">
@@ -140,7 +140,7 @@ const DOGS=[
   trait:'A gentle therapy dog. Presents come to him from every lane.',skill:'fetch',power:'help',pname:'Therapy Visit',ptext:'cheers up every napping dog and finds extra presents',pitch:.8},
  {name:'Julie',coat:'#ecca92',light:'#fff0d2',dark:'#d9b071',ears:'wispy',tail:'plume',size:1.02,fat:.98,leg:.58,collar:'#f58fc0',bg:'#f3b6ea',paw:'#fff4de',wisp:'#fbe6be',fluff:1,ruff:1,frost:'#fffaf0',jaw:'#fffaf0',cape:'#ee5fa7',lash:1,curtsy:1,
   trait:'A true princess. Treats fill her gold ring twice as fast.',skill:'royal',power:'carpet',pname:'Red Carpet',ptext:'the whole street bows down to her',pitch:1.25}];
-const HATS=[['No hat',0],['Santa hat',0],['Bandana',15],['Reindeer antlers',40],['Party hat',80],['Gold crown',150],['Tutu',110],['Snowman boppers',0],['Elf hat',0],['Propeller cap',0],['Princess tiara',0]];
+const HATS=[['No hat',0],['Santa hat',0],['Bandana',15],['Reindeer antlers',40],['Party hat',80],['Gold crown',150],['Tutu',110],['Snowman boppers',0],['Elf hat',0],['Chelsea hat',0],['Princess tiara',0]];
 
 const $=i=>document.getElementById(i),R=Math.random,rnd=(a,b)=>a+R()*(b-a),pick=a=>a[R()*a.length|0],
  clamp=(x,a,b)=>Math.max(a,Math.min(b,x)),damp=(a,b,k,dt)=>a+(b-a)*(1-Math.exp(-k*dt));
@@ -272,10 +272,12 @@ const hatParts=[[],
 // Elf hat: a tall green cone that flops over, a red zigzag brim and a gold bell.
 hatParts[8]=[['k','#2f9e4f',[0,.66,.05],[.27,.5,.26],[.08,0,-.08]],['k','#2f9e4f',[.1,.88,.08],[.14,.34,.14],[.1,0,-.75]],['c','#d4213d',[0,.43,.04],[.29,.09,.275]],
  ...[...Array(10).keys()].map(i=>{const a=i*.628;return['k',i%2?'#d4213d':'#f3d04e',[Math.sin(a)*.275,.51,.04+Math.cos(a)*.26],[.085,.15,.05],[0,a,0]]}),['s','#ffd34d',[.235,.99,.095],.07],['s','#b98a1c',[.25,.955,.05],.022]];
-// Propeller cap, and a tiara that sparkles.
-hatParts[9]=[['s','#d4213d',[0,.4,.03],[.3,.18,.28]],['s','#ffd34d',[0,.405,.03],[.12,.185,.284]],['s','#2f7fd0',[0,.402,.03],[.304,.183,.09]],['s','#2f7fd0',[0,.36,-.25],[.19,.025,.13],[.18,0,0]],['c','#ffd34d',[0,.63,.03],[.02,.12,.02]]];
+// A blue knit Chelsea bobble hat, and a tiara that sparkles.
+hatParts[9]=[['s','#0b4fc4',[0,.42,.03],[.3,.32,.29]],['t','#fff',[0,.565,.03],[.232,.224,.15],[1.57,0,0]],['c','#0b4fc4',[0,.385,.025],[.322,.15,.31]],['t','#fff',[0,.455,.025],[.3,.288,.08],[1.57,0,0]],['t','#fff',[0,.312,.025],[.3,.288,.08],[1.57,0,0]],...[...Array(16).keys()].map(i=>{const a=i*2.4,y=1-(i+.5)/8,q=Math.sqrt(1-y*y);return['s',i%3?'#fff':'#0b4fc4',[Math.cos(a)*q*.075,.79+y*.075,.03+Math.sin(a)*q*.075],.055]})];
 hatParts[10]=[['t','#ffd34d',[0,.4,.03],[.235,.21,.11],[1.35,0,0]],...[-2,-1,0,1,2].flatMap(i=>{const a=i*.42,k=.34-Math.abs(i)*.07,x=Math.sin(a)*.24,z=.02-Math.cos(a)*.21;return[['k','#ffd34d',[x,.4+k/2,z],[.062,k,.035],[.12,0,-a*.35]],['s',i%2?'#bfe9ff':'#ff4fa0',[x*1.03,.42+k*.3,z-.03],.032,0,1],['s','#fffdf8',[x*1.08,.42+k,z+.01],.028]]})];
-const spinner=model([['b','#2f9e4f',[.16,0,0],[.3,.018,.085],[.35,0,0]],['b','#ff7a2b',[-.16,0,0],[.3,.018,.085],[-.35,0,0]],['s','#ffd34d',[0,.01,0],.035]]);
+const chelsea=(()=>{const c=document.createElement('canvas');c.width=512;c.height=96;const x=c.getContext('2d'),m=new THREE.CanvasTexture(c);m.colorSpace=THREE.SRGBColorSpace;m.anisotropy=4;
+ const paint=()=>{x.fillStyle='#0b4fc4';x.fillRect(0,0,512,96);x.fillStyle='#fff';x.textAlign='center';x.textBaseline='middle';x.font='84px "Lilita One","Arial Black",sans-serif';x.fillText('CHELSEA',256,52,490);m.needsUpdate=true};paint();document.fonts?.load('84px "Lilita One"').then(()=>{paint();if(window.game)portraits([4])}).catch(()=>{});
+ const q=new THREE.CylinderGeometry(.329,.329,.115,20,1,true,Math.PI-1.02,2.04),o=bend(new THREE.MeshLambertMaterial({map:m}));return()=>{const k=new THREE.Mesh(q,o);k.scale.z=.965;k.position.set(0,.384,.025);return k}})();
 const hatMod=hatParts.map(p=>p&&p.length?model(p):null),
  band=model([['t','#f7f7f7',[0,.13,.02],[.315,.315,.22]]]),
  bopper=model([...[0,1,2,3,4,5].map(i=>['t','#eef3f8',[0,.03+i*.045,0],[.03,.03,.05],[1.57,0,0]]),['s','#fffdf6',[0,.42,0],[.16,.155,.13]],['k','#ff7a2b',[0,.42,-.15],[.022,.09,.022],[-1.57,0,0]],['s','#15181f',[.055,.47,-.11],.02],['s','#15181f',[-.055,.47,-.11],.02],
@@ -283,8 +285,8 @@ const hatMod=hatParts.map(p=>p&&p.length?model(p):null),
  tutu=model([...Array(14).keys()].flatMap(i=>{const a=i*.449;return[['s',i%2?'#ff9ec4':'#ffd3e4',[Math.sin(a)*.5,Math.cos(a)*.5,.3],[.17,.17,.07]]]})),
  bandana=model([['t','#1f8a5b',[0,.2,-.5],[.3,.3,.4],[1.05,0,0]],['k','#1f8a5b',[0,-.02,-.8],[.26,.36,.05],[Math.PI-.25,0,0]],['s','#fff',[.07,.04,-.84],.032],['s','#fff',[-.07,.04,-.84],.032],['s','#fff',[0,-.07,-.82],.032]]);
 const dogs=DOGS.map(makeDog);
-function wear(i){const g=dogs[i],n=save.hats[i];g.slot.clear();g.bops=[];g.prop=null;g.neck.clear();
- if(n===2)g.neck.add(bandana());else if(n===6)g.neck.add(tutu());else if(n===7){g.slot.add(band());for(const x of [-1,1]){const b=bopper();b.position.set(x*.16,.44,.02);g.slot.add(b);g.bops.push(b)}}else if(hatMod[n])g.slot.add(hatMod[n]());if(n===9){g.prop=spinner();g.prop.position.set(0,.7,.03);g.slot.add(g.prop)}}
+function wear(i){const g=dogs[i],n=save.hats[i];g.slot.clear();g.bops=[];g.neck.clear();
+ if(n===2)g.neck.add(bandana());else if(n===6)g.neck.add(tutu());else if(n===7){g.slot.add(band());for(const x of [-1,1]){const b=bopper();b.position.set(x*.16,.44,.02);g.slot.add(b);g.bops.push(b)}}else if(hatMod[n])g.slot.add(hatMod[n]());if(n===9)g.slot.add(chelsea())}
 dogs.forEach((g,i)=>{wear(i);scene.add(g.root)});
 const can=k=>DOGS[cur].skill===k;
 
@@ -469,13 +471,12 @@ function pose(o,kind,t,dt){
   o.head.position.y=.3;o.ears.forEach((e,i)=>e.rotation.z=(i?1:-1)*.1)}
  else{L.forEach(l=>l.rotation.x=0);sy=1+Math.sin(t*2.4)*.012;o.ears.forEach((e,i)=>e.rotation.z=(i?1:-1)*(.05+Math.sin(t*2.4)*.05))}
  if(kind!=='slide'&&kind!=='sleep')o.head.position.y=.5;
- if(o.prop&&kind!=='sleep')o.prop.rotation.y+=dt*(kind==='stand'?5:22);
  b.position.y=by;b.scale.y=sy;b.rotation.x=rx;b.rotation.z=0;
  o.bops.forEach((q,i)=>{const run=kind==='run'?.2:kind==='jump'?.3:.07;q.rotation.set(Math.sin(t*(run>.1?1.9:3.1)+i)*run,0,(i?-1:1)*.36+Math.sin(t*(run>.1?1.3:2.3)+i*2)*run)})
  if(o.shk>0){o.shk-=dt;const k=Math.min(1,o.shk*3);b.rotation.z=Math.sin(o.shk*42)*.3*k;o.head.rotation.z=Math.sin(o.shk*42+1)*.35*k;o.ears.forEach(e=>e.rotation.z+=Math.sin(o.shk*42)*.7*k);
   if(R()<.5&&dt)puff(o.root.position.x+rnd(-.3,.3),o.root.position.y+.8,o.root.position.z,1,['#fff','#dff1ff'],3)}}
 // Two families: Tater, Knödel and Smuggler on the left, the four goldens on the right.
-const SPOT=[[-2.16,0,.3],[-.78,0,.5],[-1.62,.86,-.9],[1.98,1.08,-1.05],[2.12,0,.2],[.92,0,.5],[.8,1.15,-.75]];
+const SPOT=[[-2.16,0,.3],[-.78,0,.5],[-1.62,.86,-.9],[.92,0,.5],[2.12,0,.2],[1.8,1.2,-1],[.62,1.17,-.75]];
 const mound=one([['s','#f6fbff',[0,-.1,-1.35],[3.3,1.54,1.25]],['s','#e6f1fa',[0,-.35,.4],[3.2,.42,1.6]]]);scene.add(mound);
 function clearStreet(){ungrin();dogs.forEach(o=>o.scrunch(0));hideout.visible=loot.visible=false;while(live.length)drop(0);ring.visible=carpet.visible=false}
 function show(m){mode=m;$('title').hidden=m!=='title';$('hud').hidden=m!=='run'&&m!=='pause';$('over').hidden=m!=='over';$('pause').hidden=m!=='pause';$('mute').hidden=m==='run';$('help').hidden=m!=='title';
