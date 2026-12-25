@@ -8,7 +8,7 @@
 <meta property="og:title" content="Safi's Sleigh Dogs">
 <meta property="og:description" content="Merry Christmas Safi, from your pack! Tap to play.">
 <meta property="og:url" content="https://daniel-keefe.github.io/sleigh-dogs/">
-<meta property="og:image" content="https://daniel-keefe.github.io/sleigh-dogs/card.jpg?v=9">
+<meta property="og:image" content="https://daniel-keefe.github.io/sleigh-dogs/card.jpg?v=10">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1120">
 <meta property="og:image:height" content="1120">
@@ -134,9 +134,9 @@ const DOGS=[
  {name:'Rosie',coat:'#c27a35',light:'#d9974f',dark:'#ad6529',ears:'wispy',tail:'plume',size:1,fat:.94,leg:.6,collar:'#2b3a58',bone:1,bg:'#a9e3c8',paw:'#e6bb7c',wisp:'#e3ad6b',fluff:1,twirl:1,whee:'spin',
   trait:'Jumps and spins. She sweeps up treats all around.',skill:'spin',power:'bark',pname:'Golden Twirl',ptext:'whirls obstacles into treats',pitch:.95},
  // Three grown-up goldens, frosted around the face.
- {name:'Sam',coat:'#d8973f',light:'#efc988',dark:'#c08034',ears:'wispy',tail:'plume',size:1.05,fat:1.03,leg:.56,collar:'#2f9e4f',bg:'#ffb98a',paw:'#f0d6a4',wisp:'#efc57f',fluff:1,ruff:1,frost:'#f7ead0',jaw:'#f7ead0',goofy:1,whee:'goof',
+ {name:'Sam',coat:'#cc8a42',light:'#e6bd80',dark:'#a9632a',ears:'wispy',tail:'plume',size:1.1,fat:1.03,leg:.56,collar:'#2f9e4f',bg:'#ffb98a',paw:'#e2bb82',wisp:'#edcc94',fluff:1,ruff:1,feather:1,frost:'#f4e2c2',jaw:'#f1dfc0',nose:'#a0685a',specs:1,crown:'#b8702f',bridge:'#d6a566',tag:'#d8322e',goofy:1,whee:'goof',
   trait:'A goofy boy. He eats butter and bananas and bumbles through fences.',skill:'bonk',power:'roll',pname:'Zoomies',ptext:'tumbles head over tail and bowls everything over',pitch:.88},
- {name:'Max',coat:'#dcaa62',light:'#f5dcae',dark:'#c7924c',ears:'wispy',tail:'plume',size:1.08,fat:1.08,leg:.56,collar:'#ffffff',bg:'#9db8ff',paw:'#f5e2bd',wisp:'#f2d49c',fluff:1,frost:'#fff6e6',jaw:'#fff6e6',vest:'#1f63c9',wave:1,
+ {name:'Max',coat:'#e2b97c',light:'#f7e6c4',dark:'#d3a262',ears:'wispy',tail:'plume',size:1.05,fat:1.04,leg:.56,collar:'#ffffff',bg:'#9db8ff',paw:'#f5e2bd',wisp:'#f4dfb4',fluff:1,feather:1,frost:'#fff5e2',jaw:'#fdf0d8',nose:'#4d3b36',specs:1,crown:'#dcae70',bridge:'#ecd2a4',vest:'#1f63c9',wave:1,
   trait:'A gentle therapy dog. Presents come to him from every lane.',skill:'fetch',power:'help',pname:'Therapy Visit',ptext:'cheers up every napping dog and finds extra presents',pitch:.8},
  {name:'Julie',coat:'#ecca92',light:'#fff0d2',dark:'#d9b071',ears:'wispy',tail:'plume',size:1.02,fat:.98,leg:.58,collar:'#f58fc0',bg:'#f3b6ea',paw:'#fff4de',wisp:'#fbe6be',fluff:1,ruff:1,frost:'#fffaf0',jaw:'#fffaf0',cape:'#ee5fa7',lash:1,curtsy:1,
   trait:'A true princess. Treats fill her gold ring twice as fast.',skill:'royal',power:'carpet',pname:'Red Carpet',ptext:'the whole street bows down to her',pitch:1.25}];
@@ -193,7 +193,7 @@ function makeDog(d){
  root.add(body);body.position.y=h;
  const coat=d.coat,B=[['s',coat,[0,0,.05],[.36*f,.35*f,.66]],['s',coat,[0,.05,-.38],[.37*f,.38*f,.36]],['s',coat,[0,.02,.42],[.34*f,.34*f,.32]],
   ['s',d.light,[0,-.1,-.5],[.25*f,.28*f,.27]],['s',d.light,[0,-.16,.05],[.27*f,.23*f,.5]],
-  ['t',d.collar,[0,.24,-.52],[.27,.27,.24],[1.05,0,0]],...(d.bone?[['c','#ffd97a',[0,-.01,-.82],[.028,.13,.028],[0,0,1.57]],...[[1,1],[1,-1],[-1,1],[-1,-1]].map(([x,y])=>['s','#ffd97a',[x*.07,-.01+y*.026,-.82],[.036,.034,.028]])]:[d.lobsters?['s','#ffd34d',[0,-.07,-.77],[.06,.06,.035]]:d.buckle?['b',d.buckle,[0,.09,-.81],[.15,.09,.05],[-.5,0,0]]:['s','#ffd34d',[0,.02,-.78],[.075,.075,.04]]])];
+  ['t',d.collar,[0,.24,-.52],[.27,.27,.24],[1.05,0,0]],...(d.bone?[['c','#ffd97a',[0,-.01,-.82],[.028,.13,.028],[0,0,1.57]],...[[1,1],[1,-1],[-1,1],[-1,-1]].map(([x,y])=>['s','#ffd97a',[x*.07,-.01+y*.026,-.82],[.036,.034,.028]])]:[d.lobsters?['s','#ffd34d',[0,-.07,-.77],[.06,.06,.035]]:d.buckle?['b',d.buckle,[0,.09,-.81],[.15,.09,.05],[-.5,0,0]]:['s',d.tag||'#ffd34d',[0,d.tag?-.0:.02,d.tag?-.85:-.78],[.075,d.tag?.09:.075,.04]]])];
  if(d.fluff)B.push(['s',d.wisp,[.05,-.3,-.62],[.05,.13,.06],[.3,0,.2]],['s',d.wisp,[-.06,-.28,-.6],[.05,.12,.06],[.3,0,-.2]],['s',d.light,[0,-.08,-.62],[.22,.28,.17]],['s',d.light,[.2,-.18,.55],[.12,.22,.16]],['s',d.light,[-.2,-.18,.55],[.12,.22,.16]]);
  // Little red lobsters walking nose to tail around the collar.
  if(d.lobsters)for(let i=0;i<9;i++){const L=(across,along,r)=>{const a=-1.571+i*.698+along*3.7,f=.7+across*14,k=.27+.061*Math.cos(f),c=Math.cos(a)*k,q=Math.sin(a)*k,u=.055*Math.sin(f);
@@ -204,6 +204,9 @@ function makeDog(d){
  // A white bib with coat-colored freckles scattered over it.
  if(d.freckles){B.push(['s',d.light,[0,0,-.52],[.29*f,.3*f,.27]]);for(let i=0;i<34;i++){const a=-1.15+(i*.7549%1)*2.3,e=-.8+(i*.5698%1)*1.45,q=.013+(i*7%5)*.006;
   B.push(['s',d.freckles,[Math.sin(a)*Math.cos(e)*.28*f,Math.sin(e)*.29*f,-.52-Math.cos(a)*Math.cos(e)*.26],[q*1.2,q*1.5,q]])}}
+ // Long blond feathers down the chest, belly and back legs.
+ if(d.feather)for(let i=0;i<12;i++){const x=(i%4-1.5)*.1,k=i/4|0;B.push(["s",i%2?d.wisp:d.light,[x*(1-k*.18),-.04-k*.13,-.74+k*.05+Math.abs(x)*.5],[.055,.15,.05],[.25,0,x*1.6]])}
+ if(d.feather)for(const x of [-1,1])for(let i=0;i<4;i++)B.push(["s",i%2?d.wisp:d.light,[x*.2,-.3,-.25+i*.2],[.05,.12,.09],[0,0,x*.2]]);
  if(d.ruff)B.push(['s',d.light,[0,.02,-.6],[.29,.3,.2]],['s',d.wisp,[.13,-.16,-.66],[.08,.16,.09],[.3,0,.35]],['s',d.wisp,[-.13,-.16,-.66],[.08,.16,.09],[.3,0,-.35]],['s',d.wisp,[0,-.24,-.7],[.08,.15,.08],[.3,0,0]]);
  // Max's therapy dog vest: chest panel with a heart, and THERAPY DOG across the back.
  if(d.vest){B.push(['s',d.vest,[0,.02,.1],[.42*f,.42*f,.43]],['s',d.vest,[0,-.03,-.47],[.355*f,.34*f,.36]],['s','#fff',[.052,.0,-.825],[.066,.064,.03]],['s','#fff',[-.052,.0,-.825],[.066,.064,.03]],['k','#fff',[0,-.075,-.815],[.108,.13,.03],[Math.PI-.12,0,0]]);
@@ -222,6 +225,8 @@ function makeDog(d){
   ['s','#c23a50',[0,-.15,-.34],[.09,.05,.12]],...(d.goofy?[['s','#ff7d92',[.1,-.17,-.45],[.075,.07,.05],[0,0,.7]],['s','#ff7d92',[.165,-.27,-.45],[.072,.15,.035],[-.15,0,.22]],['s','#e8607a',[.165,-.26,-.482],[.011,.1,.01],[-.15,0,.22]]]:[['s','#ff7d92',[0,-.2,-.44],[.062,.1,.035],[-.35,0,0]]])];
  H[5].nose=H[6].nose=1;
  for(const x of [-1,1])H.push(['s',d.dark,[x*.13,.31,-.2],[.06,.022,.03],[.3,0,x*-.25]]);
+ if(d.specs)for(const x of [-1,1])H.push(['s',d.frost,[x*.135,.175,-.215],[.135,.145,.085]]);
+ if(d.crown)H.push(['s',d.crown,[0,.27,-.09],[.13,.17,.16]],['s',d.bridge,[0,.055,-.33],[.085,.105,.19]]);
  if(d.frost)for(const x of [-1,1])H.push(['s',d.frost,[x*.125,.285,-.17],[.1,.075,.1]],['s',d.frost,[x*.19,.02,-.16],[.13,.13,.13]]);
  // Gone silver around the lips and chin only.
  if(d.silver)H.push(...[-1,1].map(x=>['s',d.silver,[x*.085,-.095,-.375],[.108,.075,.125]]),['s',d.silver,[0,-.125,-.38],[.1,.05,.11]]);
@@ -247,8 +252,7 @@ function makeDog(d){
    wispy:[['s',d.dark,[x*.08,-.15,0],[.085,.24,.16],[0,0,x*.24]],...[0,1,2,3,4,5,6].map(i=>['s',i%2?d.wisp:d.coat,[x*(.09+i*.013),.06-i*.068,.05-(i%3)*.065],[.055,.105,.05],[(i%3-1)*.35,0,x*(.75-i*.05)]]),['s',d.wisp,[x*.16,-.4,.02],[.05,.1,.07],[0,0,x*.3]]],
    pointy:[['k',d.dark,[0,.18,0],[.14,.38,.09],[0,0,x*-.2]],['k','#e9a2a0',[0,.16,-.05],[.08,.25,.05],[0,0,x*-.2]]]}[d.ears];
   if(d.fluff&&!d.wisp)P.push(['s',d.coat,[x*.1,-.3,.02],[.07,.14,.13],[0,0,x*.2]]);
-  // Sam never notices that one ear is inside out.
-  if(d.goofy&&x<0)P.splice(0,99,['s',d.dark,[-.09,.13,0],[.085,.2,.15],[0,0,.55]],['s','#e9a59a',[-.115,.14,-.06],[.055,.15,.1],[0,0,.55]],['s',d.wisp,[-.21,.27,.01],[.07,.09,.08],[0,0,.7]],['s',d.wisp,[-.03,.0,.03],[.08,.08,.1]]);
+  if(d.feather)P.push(['s',d.dark,[x*.12,-.3,.01],[.085,.2,.14],[0,0,x*.2]],['s',d.wisp,[x*.15,-.47,.03],[.05,.11,.08],[0,0,x*.15]],['s',d.wisp,[x*.09,-.44,-.06],[.04,.1,.05],[0,0,x*.1]]);
   e.add(one(P));head.add(e);return e});
  const tail=new THREE.Group();tail.position.set(0,.16,.66);body.add(tail);
  tail.add(one({otter:[['c',coat,[0,.2,.16],[.065,.55,.065],[.7,0,0]],['s',d.tip||coat,[0,.41,.34],.067],...(d.tip?[['c',d.tip,[0,.335,.274],[.069,.2,.069],[.7,0,0]]]:[]),['s',coat,[0,0,0],.1]],
@@ -468,12 +472,14 @@ function portraits(which=DOGS.map((d,i)=>i)){
   scene.add(o.root);o.root.position.copy(p);o.root.rotation.copy(r);o.root.visible=v;o.head.rotation.copy(hr)}
  renderer.setPixelRatio(pr);renderer.setSize(sz.x,sz.y,false)}
 function pose(o,kind,t,dt){
- const b=o.body,L=o.legs;let by=o.h,sy=1,rx=0;
+ const b=o.body,L=o.legs;L[0].rotation.z=L[1].rotation.z=0;let by=o.h,sy=1,rx=0;
  o.tail.rotation.y=Math.sin(t*(kind==='sleep'?1.5:13))*(kind==='sleep'?.12:.6);
  if(kind==='run'){L[0].rotation.x=Math.sin(t)*1;L[1].rotation.x=Math.sin(t+.5)*1;L[2].rotation.x=Math.sin(t+3.1)*1;L[3].rotation.x=Math.sin(t+3.6)*1;
   o.tail.rotation.y=Math.sin(t*.8)*.6;by+=Math.abs(Math.sin(t))*.13;rx=Math.sin(t+.6)*.09;o.head.rotation.set(-Math.sin(t+.6)*.1,0,0);o.ears.forEach((e,i)=>e.rotation.z=(i?1:-1)*(.35+Math.sin(t*1+1)*.35))}
  else if(kind==='jump'){L[0].rotation.x=L[1].rotation.x=1.15;L[2].rotation.x=L[3].rotation.x=-1.15;rx=.12;o.ears.forEach((e,i)=>e.rotation.z=(i?1:-1)*.95)}
  else if(kind==='slide'||kind==='sleep'){L[0].rotation.x=L[1].rotation.x=1.45;L[2].rotation.x=L[3].rotation.x=-1.45;by=.31*o.d.fat;sy=kind==='slide'?.78:.92+Math.sin(t*1.6)*.03;
+  // Sam naps with his front paws crossed.
+  if(o.d.goofy&&kind==='sleep'){L[0].rotation.set(1.38,0,.52);L[1].rotation.set(1.52,0,-.52)}
   o.head.position.y=.3;o.ears.forEach((e,i)=>e.rotation.z=(i?1:-1)*.1)}
  else{L.forEach(l=>l.rotation.x=0);sy=1+Math.sin(t*2.4)*.012;o.ears.forEach((e,i)=>e.rotation.z=(i?1:-1)*(.05+Math.sin(t*2.4)*.05))}
  if(kind!=='slide'&&kind!=='sleep')o.head.position.y=.5;
@@ -511,7 +517,7 @@ function hit(){if(g.inv>0||g.pow>0)return;if(g.tut){g.inv=.5;sfx.bump();puff(g.x
 function over(){const s=Math.floor(g.pts),nb=s>save.best,before=save.total;save.best=Math.max(s,save.best);save.total+=g.gifts;store();clearStreet();show('over');
  $('msg').textContent=nb?'New best score!':g.lvl?`You filled ${g.lvl} sleigh${g.lvl>1?'s':''}!`:'Good dogs, all of them';$('s1').textContent=s;$('s2').textContent=g.gifts;$('s3').textContent=save.best;
  const u=HATS.filter(h=>h[1]>before&&h[1]<=save.total).map(h=>h[0]);$('unl').textContent=u.length?'Unlocked: '+u.join(' and ')+'!':'New hats are waiting on the start screen.';
- dogs.forEach((o,i)=>{o.root.visible=true;o.sleep(true);o.root.rotation.set(0,Math.PI+(i%2?.35:-.35),0);o.root.position.set(...SPOT[i])});frameCam(true);if(u.length||nb)sfx.win();else sfx.bye()}
+ dogs.forEach((o,i)=>{o.root.visible=true;o.sleep(true);o.root.rotation.set(0,Math.PI+[-.35,.35,-.35,-.45,.02,.3,-.35][i],0);o.root.position.set(...SPOT[i])});frameCam(true);if(u.length||nb)sfx.win();else sfx.bye()}
 
 /* ---------- The course: one row at a time, always with a way through ---------- */
 function row(z){
