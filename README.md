@@ -1,6 +1,6 @@
 # Sleigh Dogs
 
-A Christmas game for a phone: four dogs race down a snowy street, fetching the
+A Christmas game for a phone: seven dogs race down a snowy street, fetching the
 presents that fell out of Santa's sack.
 
 It is a plain web page with no build step. To play it on a computer, run
