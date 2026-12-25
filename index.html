@@ -8,7 +8,7 @@
 <meta property="og:title" content="Safi's Sleigh Dogs">
 <meta property="og:description" content="Merry Christmas Safi, from your pack! Tap to play.">
 <meta property="og:url" content="https://daniel-keefe.github.io/sleigh-dogs/">
-<meta property="og:image" content="https://daniel-keefe.github.io/sleigh-dogs/card.jpg?v=11">
+<meta property="og:image" content="https://daniel-keefe.github.io/sleigh-dogs/card.jpg?v=12">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1120">
 <meta property="og:image:height" content="1120">
@@ -88,6 +88,9 @@ background:conic-gradient(var(--gold) var(--c,0%),#ffffff59 0)}
 #boot{position:fixed;inset:0;display:grid;place-items:center;text-align:center;padding:24px}
 @media(max-height:719px){.card p{margin-bottom:6px}#over .card{padding-top:10px}h1,#over h1{margin-top:6px;font-size:44px}#title h1{margin-top:7px;font-size:min(29px,7.4vw);text-shadow:0 3px 0 var(--red),0 5px 0 var(--red2)}#title h1 br{display:none}#title #wish{margin-top:16px;font-size:16px;padding:4px 14px 5px}#title #wish br{display:none}#toast{margin-top:4vh}}
 @media(prefers-reduced-motion:reduce){.dog.full{animation:none}}
+.love{display:block;font-size:.78em;line-height:1.2;margin-top:1px;text-align:center}
+@media(max-width:350px){#title #wish{font-size:14px}}
+@media(min-height:720px){#title #wish{margin-top:7px;padding:5px 20px 6px}}
 </style>
 </head>
 <body>
@@ -95,7 +98,7 @@ background:conic-gradient(var(--gold) var(--c,0%),#ffffff59 0)}
 <canvas id="c" aria-label="Snowy street game"></canvas>
 <div class="ui" id="title" hidden>
   <h1>Safi's <br>Sleigh Dogs</h1>
-  <p id="wish">Merry Christmas Safi, <br>from your pack!</p>
+  <p id="wish">Merry Christmas Safi, <br>from your pack!<span class="love">Love, Dad</span></p>
   <div class="card"><h2 id="dname"></h2><p id="dtrait"></p><p id="dpow"></p>
     <div class="row"><button id="hat"></button><button id="play">Let's go!</button></div></div>
 </div>
