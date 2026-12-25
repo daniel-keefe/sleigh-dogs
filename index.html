@@ -8,7 +8,7 @@
 <meta property="og:title" content="Safi's Sleigh Dogs">
 <meta property="og:description" content="Merry Christmas Safi, from your pack! Tap to play.">
 <meta property="og:url" content="https://daniel-keefe.github.io/sleigh-dogs/">
-<meta property="og:image" content="https://daniel-keefe.github.io/sleigh-dogs/card.jpg?v=7">
+<meta property="og:image" content="https://daniel-keefe.github.io/sleigh-dogs/card.jpg?v=8">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1120">
 <meta property="og:image:height" content="1120">
@@ -57,7 +57,7 @@ text-shadow:0 4px 0 var(--red),0 8px 0 var(--red2),0 14px 22px #0006}
 .dog i{display:block;width:min(100%,60px);aspect-ratio:1;border-radius:50%;margin:0 auto 5px;padding:4px;
 background:conic-gradient(var(--gold) var(--c,0%),#ffffff59 0)}
 .dog img{width:100%;height:100%;border-radius:50%;background:var(--k);display:block;pointer-events:none}
-.dog.on{transform:translateY(-6px) scale(1.12)}
+#d3{margin-left:14px}.dog.on{transform:translateY(-6px) scale(1.12)}
 .dog.on i{box-shadow:0 0 0 3px #fff}
 .dog.nap img{filter:grayscale(.85) brightness(.6)}
 .dog.nap::after{content:"Zzz";position:absolute;left:0;right:0;top:16px;font:400 17px "Lilita One",sans-serif}
@@ -137,7 +137,7 @@ const DOGS=[
  {name:'Sam',coat:'#d8973f',light:'#efc988',dark:'#c08034',ears:'wispy',tail:'plume',size:1.05,fat:1.03,leg:.56,collar:'#2f9e4f',bg:'#ffb98a',paw:'#f0d6a4',wisp:'#efc57f',fluff:1,ruff:1,frost:'#f7ead0',jaw:'#f7ead0',goofy:1,whee:'goof',
   trait:'A goofy boy. He bumbles right through fences and logs.',skill:'bonk',power:'roll',pname:'Zoomies',ptext:'tumbles head over tail and bowls everything over',pitch:.88},
  {name:'Max',coat:'#dcaa62',light:'#f5dcae',dark:'#c7924c',ears:'wispy',tail:'plume',size:1.08,fat:1.08,leg:.56,collar:'#ffffff',bg:'#9db8ff',paw:'#f5e2bd',wisp:'#f2d49c',fluff:1,frost:'#fff6e6',jaw:'#fff6e6',vest:'#1f63c9',wave:1,
-  trait:'A gentle therapy dog. Presents come from every lane.',skill:'fetch',power:'help',pname:'Therapy Visit',ptext:'cheers up every napping dog and finds extra presents',pitch:.8},
+  trait:'A gentle therapy dog. Presents come to him from every lane.',skill:'fetch',power:'help',pname:'Therapy Visit',ptext:'cheers up every napping dog and finds extra presents',pitch:.8},
  {name:'Julie',coat:'#ecca92',light:'#fff0d2',dark:'#d9b071',ears:'wispy',tail:'plume',size:1.02,fat:.98,leg:.58,collar:'#f58fc0',bg:'#f3b6ea',paw:'#fff4de',wisp:'#fbe6be',fluff:1,ruff:1,frost:'#fffaf0',jaw:'#fffaf0',cape:'#ee5fa7',lash:1,curtsy:1,
   trait:'A true princess. Treats fill her gold ring twice as fast.',skill:'royal',power:'carpet',pname:'Red Carpet',ptext:'the whole street bows down to her',pitch:1.25}];
 const HATS=[['No hat',0],['Santa hat',0],['Bandana',15],['Reindeer antlers',40],['Party hat',80],['Gold crown',150],['Tutu',110],['Snowman boppers',0],['Elf hat',0],['Propeller cap',0],['Princess tiara',0]];
@@ -474,7 +474,8 @@ function pose(o,kind,t,dt){
  o.bops.forEach((q,i)=>{const run=kind==='run'?.2:kind==='jump'?.3:.07;q.rotation.set(Math.sin(t*(run>.1?1.9:3.1)+i)*run,0,(i?-1:1)*.36+Math.sin(t*(run>.1?1.3:2.3)+i*2)*run)})
  if(o.shk>0){o.shk-=dt;const k=Math.min(1,o.shk*3);b.rotation.z=Math.sin(o.shk*42)*.3*k;o.head.rotation.z=Math.sin(o.shk*42+1)*.35*k;o.ears.forEach(e=>e.rotation.z+=Math.sin(o.shk*42)*.7*k);
   if(R()<.5&&dt)puff(o.root.position.x+rnd(-.3,.3),o.root.position.y+.8,o.root.position.z,1,['#fff','#dff1ff'],3)}}
-const SPOT=[[-.74,0,.6],[.92,0,.55],[-1.5,.98,-1.05],[1.5,1.05,-1.05],[2.1,0,.05],[-2.12,0,.05],[0,1.1,-.62]];
+// Two families: Tater, Knödel and Smuggler on the left, the four goldens on the right.
+const SPOT=[[-2.16,0,.3],[-.78,0,.5],[-1.62,.86,-.9],[1.98,1.08,-1.05],[2.12,0,.2],[.92,0,.5],[.8,1.15,-.75]];
 const mound=one([['s','#f6fbff',[0,-.1,-1.35],[3.3,1.54,1.25]],['s','#e6f1fa',[0,-.35,.4],[3.2,.42,1.6]]]);scene.add(mound);
 function clearStreet(){ungrin();dogs.forEach(o=>o.scrunch(0));hideout.visible=loot.visible=false;while(live.length)drop(0);ring.visible=carpet.visible=false}
 function show(m){mode=m;$('title').hidden=m!=='title';$('hud').hidden=m!=='run'&&m!=='pause';$('over').hidden=m!=='over';$('pause').hidden=m!=='pause';$('mute').hidden=m==='run';$('help').hidden=m!=='title';
