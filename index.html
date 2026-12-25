@@ -135,7 +135,7 @@ const DOGS=[
   trait:'Jumps and spins. She sweeps up treats all around.',skill:'spin',power:'bark',pname:'Golden Twirl',ptext:'whirls obstacles into treats',pitch:.95},
  // Three grown-up goldens, frosted around the face.
  {name:'Sam',coat:'#d8973f',light:'#efc988',dark:'#c08034',ears:'wispy',tail:'plume',size:1.05,fat:1.03,leg:.56,collar:'#2f9e4f',bg:'#ffb98a',paw:'#f0d6a4',wisp:'#efc57f',fluff:1,ruff:1,frost:'#f7ead0',jaw:'#f7ead0',goofy:1,whee:'goof',
-  trait:'A goofy boy. He eats butter, bananas and sticks, even whole logs.',skill:'bonk',power:'roll',pname:'Zoomies',ptext:'tumbles head over tail and bowls everything over',pitch:.88},
+  trait:'A goofy boy. He eats butter and bananas and bumbles through fences.',skill:'bonk',power:'roll',pname:'Zoomies',ptext:'tumbles head over tail and bowls everything over',pitch:.88},
  {name:'Max',coat:'#dcaa62',light:'#f5dcae',dark:'#c7924c',ears:'wispy',tail:'plume',size:1.08,fat:1.08,leg:.56,collar:'#ffffff',bg:'#9db8ff',paw:'#f5e2bd',wisp:'#f2d49c',fluff:1,frost:'#fff6e6',jaw:'#fff6e6',vest:'#1f63c9',wave:1,
   trait:'A gentle therapy dog. Presents come to him from every lane.',skill:'fetch',power:'help',pname:'Therapy Visit',ptext:'cheers up every napping dog and finds extra presents',pitch:.8},
  {name:'Julie',coat:'#ecca92',light:'#fff0d2',dark:'#d9b071',ears:'wispy',tail:'plume',size:1.02,fat:.98,leg:.58,collar:'#f58fc0',bg:'#f3b6ea',paw:'#fff4de',wisp:'#fbe6be',fluff:1,ruff:1,frost:'#fffaf0',jaw:'#fffaf0',cape:'#ee5fa7',lash:1,curtsy:1,
@@ -367,10 +367,9 @@ const T={
  treat:model([['c','#ffdf9a',[0,0,0],[.09,.42,.09],[0,0,1.57],1],...[[.24,.09],[.24,-.09],[-.24,.09],[-.24,-.09]].map(([x,y])=>['s','#ffe9b8',[x,y,0],[.125,.125,.1],0,1])]),
  // Sam's favorite snacks.
  butter:model([['s','#ffffff',[0,-.16,0],[.5,.035,.3]],['s','#dfe9f2',[0,-.185,0],[.34,.04,.2]],['b','#ffe46b',[-.1,0,0],[.44,.27,.27]],['b','#fff3a8',[-.1,.137,0],[.44,.012,.27]],['b','#ffeb85',[.19,-.005,0],[.055,.26,.265],[0,0,-.22]],['b','#ffeb85',[.31,-.05,0],[.055,.26,.265],[0,0,-.75]]]),
- stick:model([['c','#8a5a30',[0,0,0],[.055,.72,.055],[0,0,1.2]],['c','#8a5a30',[.12,.14,0],[.035,.26,.035],[0,0,-.25]],['c','#6f4522',[-.17,-.03,0],[.032,.24,.032],[0,0,.35]],['s','#e8c48f',[.338,-.131,0],[.012,.05,.05],[0,0,-.37]],['s','#4fae5a',[.19,.29,0],[.09,.045,.03],[0,0,.7]]]),
  banana:model([...[...Array(17).keys()].map(k=>{const a=(k-8)*.135,w=.1*Math.sqrt(1-(Math.abs(k-8)/9.5)**2)+.012;return['s','#ffd21f',[Math.sin(a)*.42,.3-Math.cos(a)*.42,0],[.07,w,w],[0,0,a]]}),['c','#7a5a22',[.41,.17,0],[.028,.14,.028],[0,0,-.35]],['s','#4a3216',[-.38,.11,0],.035]]),
  gift0:box('#d4213d','#ffe07a'),gift1:box('#2a9d6a','#fff'),gift2:box('#3587d8','#ffe07a'),gift3:box('#f06a9b','#fff')};
-const pool={},live=[],SNACKS=['butter','stick','banana'],isTreat=t=>t==='treat'||t==='baguette'||SNACKS.includes(t);
+const pool={},live=[],SNACKS=['butter','banana'],isTreat=t=>t==='treat'||t==='baguette'||SNACKS.includes(t);
 // Treats turn into whatever the running dog likes best.
 function menu(){for(const o of live)if(isTreat(o.type)&&o.type!=='baguette'){const to=can('bonk')?pick(SNACKS):'treat';if(o.type===to)continue;
  const n=(pool[to]||=[]).pop()||(m=>(scene.add(m),{type:to,m}))(T[to]()),was=o.type,m=o.m;o.type=to;o.m=n.m;n.type=was;n.m=m;m.visible=false;o.m.visible=true;o.m.rotation.set(0,0,0);o.m.scale.setScalar(1);o.m.position.set(o.x,o.y,o.z);(pool[was]||=[]).push(n)}}
@@ -532,7 +531,7 @@ const LESSONS=[{say:'Swipe left or right to dodge!',lay:z=>put('snowman',g.lane,
  {dog:2,say:'Smuggler sniffs up treats from the next lane. Just run past!',lay:beside,need:3},
  {dog:3,say:'Rosie spins up treats beside her. Jump next to them!',lay:beside,need:3},
  {dog:3,power:1,say:'Now nothing can stop her!',lay:z=>{for(let i=0;i<3;i++)wall(pick(['snowman','couch']))(z-i*9)}},
- {dog:4,say:'Sam eats sticks, even whole logs. Just keep running!',lay:wall('log')},
+ {dog:4,say:'Sam bumbles right through logs. Just keep running!',lay:wall('log')},
  {dog:5,say:'Presents come to Max from every lane. Just run past!',lay:z=>{for(const l of [-1,0,1])if(l!==g.lane)for(const k of [0,5])put('gift'+(R()*4|0),l,z-k)},need:3},
  {dog:6,say:'Treats fill Julie’s gold ring twice as fast. Grab them all!',lay:z=>treats(g.lane,z,11),need:8},
  {dog:6,power:1,say:'The whole street bows to the princess!',lay:z=>{for(let i=0;i<3;i++)wall(pick(['snowman','couch','arch']))(z-i*9)}}];
@@ -550,7 +549,7 @@ function trained(msg){g.tut=null;save.taught=true;store();$('skip').hidden=true;
 function treats(l,z,n){for(let i=0;i<n;i++)put('treat',l,z-i*1.5,.75)}
 function smash(o){sfx.smash();o.dead=1;o.vx=rnd(-7,7);o.vy=rnd(7,12);puff(o.x,1,o.z,8,['#fff','#ffe28a']);g.pts+=15}
 function take(o){const x=g.mult;if(!g.tut&&++g.str%25===0&&g.mult<5){g.mult++;toast('Streak! Score ×'+g.mult,1.1)}
- if(o.kind==='treat'){g.pts+=(o.type==='baguette'?10:5)*x;const c=can('royal')?2:1;if(g.tut){g.tut.got++;if(c>1)g.charge=Math.min(FULL,g.charge+c)}else if(!g.pow&&g.charge<FULL&&(g.charge=Math.min(FULL,g.charge+c))>=FULL){sfx.full();bar();toast('Tap '+DOGS[cur].name+' for a power!',2)}if(o.type==='baguette')sfx.munch();else{sfx.treat();if(can('bonk')){if(R()<.3)sfx.munch();if(!g.tut&&R()<.07)toast({butter:'Mmm, butter!',stick:'Mmm, stick!',banana:'Mmm, banana!'}[o.type]||'Yum!',.8)}}puff(o.x,o.y,o.z,3,['#ffe28a','#fff'],2)}
+ if(o.kind==='treat'){g.pts+=(o.type==='baguette'?10:5)*x;const c=can('royal')?2:1;if(g.tut){g.tut.got++;if(c>1)g.charge=Math.min(FULL,g.charge+c)}else if(!g.pow&&g.charge<FULL&&(g.charge=Math.min(FULL,g.charge+c))>=FULL){sfx.full();bar();toast('Tap '+DOGS[cur].name+' for a power!',2)}if(o.type==='baguette')sfx.munch();else{sfx.treat();if(can('bonk')){if(R()<.3)sfx.munch();if(!g.tut&&R()<.07)toast({butter:'Mmm, butter!',banana:'Mmm, banana!'}[o.type]||'Yum!',.8)}}puff(o.x,o.y,o.z,3,['#ffe28a','#fff'],2)}
  else if(o.kind==='squirrel'){grin();g.pts+=100*x;toast('Caught the squirrel! +'+100*x,1.3);sfx.gift();bark(DOGS[cur].pitch,2);puff(o.x,.8,o.z,18,LAMPC)}
  else if(g.tut){g.tut.got++;sfx.gift();puff(o.x,.8,o.z,14,LAMPC,5)}
  else{grin();g.pts+=50*x;g.gifts++;g.got++;sfx.gift();puff(o.x,.8,o.z,14,LAMPC,5);
@@ -591,7 +590,7 @@ function step(dt){
    else if(b.bow)b.m.scale.y=damp(b.m.scale.y,.06,9,dt);
    else{if(b.type==='vacuum'){b.m.rotation.y=Math.sin(b.t*5)*.3;b.x=b.lane*LW+Math.sin(b.t*5)*.12}
     if(b.z>-.75&&b.pz<.6&&Math.abs(b.x-g.x)<1.15){
-     if(P==='zoom'||P==='roll')smash(b);else if(can('bonk')&&!P&&(b.type==='fence'||b.type==='log')&&g.y<=.5){smash(b);sfx.munch();if(!g.tut)toast(b.type==='log'?pick(['Big stick!','Mmm, stick!','Best stick ever!']):pick(['Oops!','Was that a fence?','Bonk!']),.7)}else{const low=b.type==='fence'||b.type==='log',under=b.type==='arch'||can('squeeze')&&(b.type==='couch'||b.type==='fence'),safe=low&&g.y>.5||g.y>2||under&&g.sl>0&&g.y<.5;
+     if(P==='zoom'||P==='roll')smash(b);else if(can('bonk')&&!P&&(b.type==='fence'||b.type==='log')&&g.y<=.5){smash(b);if(!g.tut)toast(pick(['Oops!','Was that there before?','Bonk!','Sorry!']),.7)}else{const low=b.type==='fence'||b.type==='log',under=b.type==='arch'||can('squeeze')&&(b.type==='couch'||b.type==='fence'),safe=low&&g.y>.5||g.y>2||under&&g.sl>0&&g.y<.5;
       if(!safe&&!P&&g.tut)g.tut.fail=1;
       if(safe&&!b.ok){b.ok=1;const n=b.type==='couch'&&g.y<1?'Hidey spot!':!low&&g.y>1.9&&P!=='bounce'?'What a leap!':'';if(n&&g.tut)grin();else if(n){grin();g.pts+=50*g.mult;toast(n+' +'+50*g.mult,.9)}}
       if(!safe&&g.inv<=0&&!P){hit();if(mode!=='run')return;b.z>-2&&smash(b)}else if(!safe&&P!=='bounce')smash(b)}}}
